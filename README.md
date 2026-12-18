@@ -15,6 +15,12 @@ TicketFlow is a working flash-sale ticketing system (Spring Boot 3, Java 21, Pos
 
 ![Oversell Lab results: NAIVE sells 1000 of 100 tickets; all other strategies sell exactly 100, ATOMIC_UPDATE is about 5x faster](docs/assets/oversell-lab-results.svg)
 
+## Trace a checkout
+
+Start with [BookingService](backend/src/main/java/com/ticketflow/booking/service/BookingService.java). Compare two failure cases. A retried request can duplicate a booking, while two independent requests can compete for the last seat. Check [idempotency](backend/src/test/java/com/ticketflow/booking/IdempotencyTest.java) separately from the [PostgreSQL strategy comparison](backend/src/test/java/com/ticketflow/inventory/PostgresStrategyComparisonTest.java). The results below describe a controlled workload.
+
+This portfolio lab uses AI-generated code.
+
 ## Try it in one command
 
 ```bash
